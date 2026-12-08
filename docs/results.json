@@ -1,0 +1,66 @@
+{
+  "decision": "Choose staffing policy after comparing labour and shortfall trade-offs; assumptions are editable.",
+  "data_sha256": {
+    "bike+sharing+dataset.zip": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401"
+  },
+  "validation": {
+    "fit_rows": 13003,
+    "test_rows": 4376,
+    "cutoff": "2012-07-01",
+    "historical_calendar_MAE": 106.22,
+    "gradient_boosting_MAE": 59.19,
+    "fixed_capacity_and_staffing_replay": {
+      "staff_rate_15_shortfall_penalty_1": {
+        "fixed_5_staff": {
+          "total_agent_hours": 21880,
+          "unserved_demand_proxy": 443969,
+          "cost_proxy": 772169.0
+        },
+        "historical_calendar_staffing": {
+          "total_agent_hours": 18380,
+          "unserved_demand_proxy": 363838,
+          "cost_proxy": 639538.0
+        },
+        "model_based_staffing": {
+          "total_agent_hours": 22628,
+          "unserved_demand_proxy": 170319,
+          "cost_proxy": 509739.0
+        }
+      },
+      "staff_rate_15_shortfall_penalty_2": {
+        "fixed_5_staff": {
+          "total_agent_hours": 21880,
+          "unserved_demand_proxy": 443969,
+          "cost_proxy": 1216138.0
+        },
+        "historical_calendar_staffing": {
+          "total_agent_hours": 18380,
+          "unserved_demand_proxy": 363838,
+          "cost_proxy": 1003376.0
+        },
+        "model_based_staffing": {
+          "total_agent_hours": 22628,
+          "unserved_demand_proxy": 170319,
+          "cost_proxy": 680058.0
+        }
+      },
+      "staff_rate_15_shortfall_penalty_5": {
+        "fixed_5_staff": {
+          "total_agent_hours": 21880,
+          "unserved_demand_proxy": 443969,
+          "cost_proxy": 2548045.0
+        },
+        "historical_calendar_staffing": {
+          "total_agent_hours": 18380,
+          "unserved_demand_proxy": 363838,
+          "cost_proxy": 2094890.0
+        },
+        "model_based_staffing": {
+          "total_agent_hours": 22628,
+          "unserved_demand_proxy": 170319,
+          "cost_proxy": 1191015.0
+        }
+      }
+    }
+  }
+}

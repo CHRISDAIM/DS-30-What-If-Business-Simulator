@@ -1,0 +1,5 @@
+# What-if setup
+
+Predict hourly completed Capital Bikeshare rentals using calendar and weather information. The test set starts July 2012; fit only on earlier data, compare with historical medians by workday and clock hour. Weather variables are realized same-hour readings, so estimates are conditional on these inputs, not evidence of day-ahead accuracy under forecast weather error. Post-outcome casual and registered breakdowns are excluded. Missing hours are not assumed to be zero.
+
+Each simulated agent can handle 45 trips/hour by default, assumed, not estimated. The total cost proxy is agent-hours × labour rate + demand above capacity × shortfall penalty. Historical replay compares fixed staff, median-profile staff and model-profile staff at multiple penalty assumptions; it does not account for carry-over queues, bike dock locations, rebalancing or forecast uncertainty. Scenario controls compare a representative day, not a new fit to in-browser inputs. Local deployment is `docs/index.html` without a server.

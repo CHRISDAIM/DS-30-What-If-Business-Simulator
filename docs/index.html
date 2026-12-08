@@ -1,0 +1,84 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Operational validation</title><style>body{font:16px system-ui;background:#0c1727;color:#eef4ff;max-width:60rem;margin:2rem auto;padding:1rem}a{color:#7bd6e4}section,details{background:#172942;padding:1rem;margin:1rem 0;border-radius:.7rem}pre{overflow:auto;color:#b9d9ec;white-space:pre-wrap}summary{cursor:pointer;font-weight:bold}input,select{margin:0 .5em}</style><h1>Interactive What-If Business Simulator</h1><p>Illustrative queue-free capacity proxy, not a causal estimate. Historic hires are fulfilled demand and may omit unmet demand.</p><a href='https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset'>Primary data and terms</a><section><h2>Try a representative day</h2><p>Use the average hourly model estimates from the historical holdout as an illustrative case. No changing price or staffing effect on demand is fitted.</p>
+<label>Day <select id="day"><option value="working">Working day</option><option value="nonworking">Non-working day</option></select></label><br>
+<label>Fixed hourly staff <input id="staff" type="range" min="1" max="25" value="5"><output id="staffLabel"></output></label><br>
+<label>Trips staff can handle/hour <input id="through" type="number" min="1" max="500" value="45"></label><br>
+<label>Cost per staff-hour <input id="cost" type="number" min="0" max="1000" value="15"></label><br>
+<label>Cost per unserved trip <input id="loss" type="number" min="0" max="1000" value="2"></label>
+<pre id="summary" aria-live="polite"></pre>
+</section><script>const profiles={"working": [40.7, 19.06, 11.03, 7.25, 6.92, 25.66, 114.63, 352.64, 511.9, 270.14, 173.29, 195.96, 242.91, 241.62, 227.57, 242.26, 315.86, 542.2, 521.03, 378.38, 267.85, 195.51, 141.64, 88.86], "nonworking": [102.08, 82.48, 56.56, 29.67, 10.21, 10.81, 26.43, 66.54, 133.82, 209.0, 288.45, 347.34, 394.78, 394.71, 392.32, 386.94, 365.0, 341.46, 305.61, 249.02, 193.96, 149.39, 116.55, 86.36]};
+const get=id=>document.getElementById(id);
+function render(){
+  const input=(id,min,max)=>Math.min(max,Math.max(min,Number(get(id).value)));
+  const d=profiles[get("day").value];
+  const staff=input("staff",1,25), throughput=input("through",1,500), wage=input("cost",0,1000), penalty=input("loss",0,1000);
+  get("staffLabel").textContent=staff;
+  function compare(schedule){
+    const hours=schedule.reduce((a,b)=>a+b,0);
+    const missed=d.reduce((s,v,i)=>s+Math.max(0,v-schedule[i]*throughput),0);
+    return hours+" staff-hours | "+Math.round(missed)+" unserved proxy | cost "+(hours*wage+missed*penalty).toFixed(2);
+  }
+  const fixed=d.map(()=>staff), adaptive=d.map(v=>Math.min(30,Math.max(1,Math.ceil(v / throughput))));
+  get("summary").textContent="Fixed staffing: "+compare(fixed)+"\nModel-based staffing: "+compare(adaptive)+"\nModel-based schedule (00:00 to 23:00): "+adaptive.join(", ");
+}
+["day","staff","through","cost","loss"].forEach(id=>get(id).addEventListener("input",render));render();</script><details open><summary>decision</summary><pre>Choose staffing policy after comparing labour and shortfall trade-offs; assumptions are editable.</pre></details><details open><summary>data_sha256</summary><pre>{
+  &quot;bike+sharing+dataset.zip&quot;: &quot;b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401&quot;
+}</pre></details><details open><summary>validation</summary><pre>{
+  &quot;fit_rows&quot;: 13003,
+  &quot;test_rows&quot;: 4376,
+  &quot;cutoff&quot;: &quot;2012-07-01&quot;,
+  &quot;historical_calendar_MAE&quot;: 106.22,
+  &quot;gradient_boosting_MAE&quot;: 59.19,
+  &quot;fixed_capacity_and_staffing_replay&quot;: {
+    &quot;staff_rate_15_shortfall_penalty_1&quot;: {
+      &quot;fixed_5_staff&quot;: {
+        &quot;total_agent_hours&quot;: 21880,
+        &quot;unserved_demand_proxy&quot;: 443969,
+        &quot;cost_proxy&quot;: 772169.0
+      },
+      &quot;historical_calendar_staffing&quot;: {
+        &quot;total_agent_hours&quot;: 18380,
+        &quot;unserved_demand_proxy&quot;: 363838,
+        &quot;cost_proxy&quot;: 639538.0
+      },
+      &quot;model_based_staffing&quot;: {
+        &quot;total_agent_hours&quot;: 22628,
+        &quot;unserved_demand_proxy&quot;: 170319,
+        &quot;cost_proxy&quot;: 509739.0
+      }
+    },
+    &quot;staff_rate_15_shortfall_penalty_2&quot;: {
+      &quot;fixed_5_staff&quot;: {
+        &quot;total_agent_hours&quot;: 21880,
+        &quot;unserved_demand_proxy&quot;: 443969,
+        &quot;cost_proxy&quot;: 1216138.0
+      },
+      &quot;historical_calendar_staffing&quot;: {
+        &quot;total_agent_hours&quot;: 18380,
+        &quot;unserved_demand_proxy&quot;: 363838,
+        &quot;cost_proxy&quot;: 1003376.0
+      },
+      &quot;model_based_staffing&quot;: {
+        &quot;total_agent_hours&quot;: 22628,
+        &quot;unserved_demand_proxy&quot;: 170319,
+        &quot;cost_proxy&quot;: 680058.0
+      }
+    },
+    &quot;staff_rate_15_shortfall_penalty_5&quot;: {
+      &quot;fixed_5_staff&quot;: {
+        &quot;total_agent_hours&quot;: 21880,
+        &quot;unserved_demand_proxy&quot;: 443969,
+        &quot;cost_proxy&quot;: 2548045.0
+      },
+      &quot;historical_calendar_staffing&quot;: {
+        &quot;total_agent_hours&quot;: 18380,
+        &quot;unserved_demand_proxy&quot;: 363838,
+        &quot;cost_proxy&quot;: 2094890.0
+      },
+      &quot;model_based_staffing&quot;: {
+        &quot;total_agent_hours&quot;: 22628,
+        &quot;unserved_demand_proxy&quot;: 170319,
+        &quot;cost_proxy&quot;: 1191015.0
+      }
+    }
+  }
+}</pre></details></html>
